@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LAMY Mongolia</string>
+    <string name="title_activity_main">LAMY Mongolia</string>
+    <string name="package_name">mn.lamymongolia.app</string>
+    <string name="custom_url_scheme">mn.lamymongolia.app</string>
+</resources>

@@ -1,0 +1,11 @@
+{
+  "appId": "mn.lamymongolia.app",
+  "appName": "LAMY Mongolia",
+  "webDir": "dist",
+  "backgroundColor": "#ffffff",
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#ffffff", "showSpinner": false },
+    "StatusBar": { "style": "LIGHT", "backgroundColor": "#ffffff" }
+  }
+}
