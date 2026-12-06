@@ -4,6 +4,7 @@ import '@fontsource/inter/400.css';
 import { cats, menu, products } from '../data/site';
 const { title = 'LAMY Mongolia', active = '' } = Astro.props as { title?: string; active?: string };
 const nameOf = (s: string) => cats.find((c) => c.slug === s)!.name;
+const api = import.meta.env.PUBLIC_API_BASE ?? '';
 const lite = products.map((p) => ({ id: p.id, name: p.name, price: p.price, img: p.img }));
 ---
 <!doctype html>
@@ -19,17 +20,23 @@ const lite = products.map((p) => ({ id: p.id, name: p.name, price: p.price, img:
     <meta name="apple-mobile-web-app-capable" content="yes" />
 </head>
 <body>
-<script is:inline define:vars={{ lite }}>
+<script is:inline define:vars={{ lite, api }}>
     const KEY = 'lamy-cart';
     const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
     const save = (c) => { localStorage.setItem(KEY, JSON.stringify(c)); badge(); window.dispatchEvent(new Event('cart')); };
     const badge = () => { const n = Object.values(get()).reduce((a, b) => a + b, 0); document.querySelectorAll('[data-cnt]').forEach((e) => { e.textContent = n; e.dataset.n = n; }); };
-    window.LAMY = { lite, get, save, toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1500); } };
+    window.LAMY = { lite, api, get, save, toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1500); } };
     window.LAMY.add = (id, q = 1) => { const c = get(); c[id] = (c[id] || 0) + q; save(c); window.LAMY.toast('Сагсанд нэмэгдлээ'); };
     document.addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) { e.preventDefault(); window.LAMY.add(b.dataset.add); } });
     document.addEventListener('DOMContentLoaded', () => { badge();
     if (matchMedia('(min-width:768px)').matches) document.getElementById('dskcart').style.display = 'grid'; });
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+    // Native апп (Capacitor) дотор push мэдэгдэл бүртгэх
+    const cap = window.Capacitor;
+    if (cap?.isNativePlatform?.() && cap.Plugins?.PushNotifications) {
+        const PN = cap.Plugins.PushNotifications;
+        PN.addListener('registration', (t) => fetch(api + '/api/push-register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: t.value, platform: cap.getPlatform() }) }).catch(() => {}));
+        PN.requestPermissions().then((r) => r.receive === 'granted' && PN.register()).catch(() => {});
+    } else if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 </script>
 <header class="hdr">
     <div class="wrap">
@@ -53,7 +60,7 @@ const lite = products.map((p) => ({ id: p.id, name: p.name, price: p.price, img:
 <footer class="ft"><div class="wrap">
     <b style="color:#000">LAMY Mongolia</b><br/>Германд үйлдвэрлэв · Хайдельберг<br/>
     Холбоо барих: <a href="tel:77441400">7744 1400</a> · <a href="mailto:info@businessgift.mn">info@businessgift.mn</a><br/>
-    <a href="https://lamymongolia.mn" target="_blank" rel="noopener">lamymongolia.mn</a>
+    <a href="https://lamymongolia.mn" target="_blank" rel="noopener">lamymongolia.mn</a> · <a href="/privacy">Нууцлалын бодлого</a>
 </div></footer>
 
 <nav class="bnav">

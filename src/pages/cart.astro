@@ -18,22 +18,51 @@ import Layout from '../layouts/Layout.astro';
             box.innerHTML = R.map((r) => `<div class="ci"><img src="https://lamymongolia.mn${r.p.img}" alt=""><div><a href="/product/${r.p.id}"><b>${esc(r.p.name)}</b></a><div class="qty"><button data-d="${r.p.id}:-1">−</button>${r.q}<button data-d="${r.p.id}:1">+</button><button class="rm" data-rm="${r.p.id}">Устгах</button></div></div><b>${fmt(r.p.price * r.q)}</b></div>`).join('')
                 + `<div class="tot"><span>Нийт</span><span>${fmt(total)}</span></div>
                 <div class="fm"><input id="nm" placeholder="Нэр"><input id="ph" type="tel" placeholder="Утасны дугаар"><textarea id="ad" rows="2" placeholder="Хүргэлтийн хаяг"></textarea></div>
-                <button class="btn" id="ord">Захиалга илгээх</button>
-                <p style="color:var(--mut);font-size:12px;margin-top:10px">Захиалгын мэдээлэл тань хуулагдаж, дэлгүүртэй холбогдох цонх нээгдэнэ. Төлбөр, хүргэлтийг дэлгүүр тантай утсаар баталгаажуулна.</p>`;
+                <div class="fm" id="pm">
+                    <label class="pmo"><input type="radio" name="pm" value="cod" checked> Захиалга өгөөд дэлгүүр утсаар баталгаажуулна</label>
+                    <label class="pmo"><input type="radio" name="pm" value="qpay"> QPay</label>
+                    <label class="pmo"><input type="radio" name="pm" value="storepay"> Storepay (100,000₮-с дээш)</label>
+                </div>
+                <button class="btn" id="ord">Захиалах</button>
+                <div id="pay"></div>`;
         }
         box.addEventListener('click', (e) => {
             const c = LAMY.get(), d = e.target.dataset;
             if (d.d) { const [id, k] = d.d.split(':'); c[id] = (c[id] || 0) + +k; if (c[id] <= 0) delete c[id]; LAMY.save(c); draw(); }
             if (d.rm) { delete c[d.rm]; LAMY.save(c); draw(); }
-            if (e.target.id === 'ord') {
-                const nm = document.getElementById('nm').value.trim(), ph = document.getElementById('ph').value.trim(), ad = document.getElementById('ad').value.trim();
-                if (!nm || !ph) { LAMY.toast('Нэр, утсаа оруулна уу'); return; }
-                const R = rows(), total = R.reduce((a, r) => a + r.p.price * r.q, 0);
-                const txt = `LAMY захиалга\n${R.map((r) => `${r.p.name} x${r.q} = ${fmt(r.p.price * r.q)}`).join('\n')}\nНийт: ${fmt(total)}\nНэр: ${nm}\nУтас: ${ph}\nХаяг: ${ad}`;
-                navigator.clipboard?.writeText(txt).catch(() => {});
-                location.href = 'mailto:info@businessgift.mn?subject=' + encodeURIComponent('LAMY захиалга') + '&body=' + encodeURIComponent(txt);
-            }
+            if (e.target.id === 'ord') order(e.target);
         });
+        const A = LAMY.api;
+        const post = (u, b) => fetch(A + u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(async (r) => ({ ok: r.ok, d: await r.json().catch(() => ({})) }));
+        async function order(btn) {
+            const v = (id) => document.getElementById(id).value.trim();
+            const method = document.querySelector('input[name=pm]:checked').value;
+            if (!v('nm') || v('ph').replace(/\D/g, '').length !== 8) { LAMY.toast('Нэр, 8 оронтой утасаа оруулна уу'); return; }
+            btn.disabled = true; btn.textContent = 'Илгээж байна...';
+            const r = await post('/api/order', { name: v('nm'), phone: v('ph'), address: v('ad'), method, items: LAMY.get() });
+            if (!r.ok) { LAMY.toast(r.d.error || 'Алдаа гарлаа'); btn.disabled = false; btn.textContent = 'Захиалах'; return; }
+            const id = r.d.id, pay = document.getElementById('pay');
+            LAMY.save({});
+            let h = `<div class="st" style="margin-top:14px"><b>Захиалга #${id}</b><p>Нийт ${fmt(r.d.total)}</p>`;
+            if (method === 'cod') h += '<p>Захиалга хүлээн авлаа. Дэлгүүр тантай утсаар холбогдоно.</p>';
+            if (method === 'qpay') {
+                const q = await post('/api/qpay', { orderId: id });
+                if (!q.ok) h += `<p>${esc(q.d.error || 'QPay алдаа')}. Дэлгүүр тантай холбогдоно.</p>`;
+                else h += `<img src="data:image/png;base64,${q.d.qr_image}" alt="QPay QR" style="width:220px;margin:10px auto">` + (q.d.urls || []).slice(0, 6).map((u) => `<a class="tab" style="display:inline-block;margin:3px" href="${esc(u.link)}">${esc(u.name)}</a>`).join('');
+            }
+            if (method === 'storepay') {
+                const s = await post('/api/storepay', { orderId: id });
+                h += `<p>${esc(s.d.message || s.d.error || '')}</p>`;
+            }
+            if (method !== 'cod') h += '<p id="ps" style="font-weight:600">Төлбөр хүлээж байна...</p>';
+            pay.innerHTML = h + '</div>';
+            btn.remove(); document.querySelector('.fm').remove(); document.getElementById('pm').remove();
+            if (method !== 'cod') { const t = setInterval(async () => {
+                const u = method === 'storepay' ? `/api/storepay?id=${id}` : `/api/qpay-callback?id=${id}`;
+                const d = await fetch(A + u).then((x) => x.json()).catch(() => ({}));
+                if (d.paid) { clearInterval(t); document.getElementById('ps').textContent = '✅ Төлбөр амжилттай. Баярлалаа!'; }
+            }, 4000); }
+        }
         draw();
     </script>
 </Layout>
