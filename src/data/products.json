@@ -1,0 +1,1549 @@
+{
+ "cats": [
+  {
+   "slug": "fp",
+   "name": "Үзэг"
+  },
+  {
+   "slug": "rb",
+   "name": "Үзгэн бал"
+  },
+  {
+   "slug": "bp",
+   "name": "Тосон бал"
+  },
+  {
+   "slug": "mp",
+   "name": "Механик харандаа"
+  },
+  {
+   "slug": "multipen",
+   "name": "Олон үйлдэлт"
+  },
+  {
+   "slug": "set",
+   "name": "Бэлгийн сэт"
+  },
+  {
+   "slug": "ink",
+   "name": "Шилтэй бэх"
+  },
+  {
+   "slug": "case",
+   "name": "Арьсан гэр"
+  },
+  {
+   "slug": "notebooks",
+   "name": "Дэвтэр"
+  },
+  {
+   "slug": "sale",
+   "name": "Хямдрал"
+  },
+  {
+   "slug": "special-edition",
+   "name": "Special Edition"
+  }
+ ],
+ "products": [
+  {
+   "id": 275,
+   "name": "LAMY Safari Үзгэн Бал Meteora",
+   "price": 149000,
+   "img": "/_sh/2/275m.webp",
+   "path": "/shop/275/products/safari-rb",
+   "cats": [
+    "rb",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 274,
+   "name": "LAMY Safari Үзгэн Бал Meteorite",
+   "price": 149000,
+   "img": "/_sh/2/274m.webp",
+   "path": "/shop/274/products/safari-rb",
+   "cats": [
+    "rb",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 273,
+   "name": "LAMY Safari Тосон Бал Meteora",
+   "price": 79000,
+   "img": "/_sh/2/273m.webp",
+   "path": "/shop/273/products/safari-bp",
+   "cats": [
+    "bp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 272,
+   "name": "LAMY Safari Тосон Бал Meteorite",
+   "price": 79000,
+   "img": "/_sh/2/272m.webp",
+   "path": "/shop/272/products/safari-bp",
+   "cats": [
+    "bp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 271,
+   "name": "LAMY AL-star Тосон Бал Rollerskate",
+   "price": 159000,
+   "img": "/_sh/2/271m.webp",
+   "path": "/shop/271/products/al-star-bp",
+   "cats": [
+    "bp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 270,
+   "name": "LAMY AL-star Тосон Бал Disco",
+   "price": 159000,
+   "img": "/_sh/2/270m.webp",
+   "path": "/shop/270/products/al-star-bp",
+   "cats": [
+    "bp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 269,
+   "name": "LAMY AL-star Үзгэн Бал Rollerskate",
+   "price": 229000,
+   "img": "/_sh/2/269m.webp",
+   "path": "/shop/269/products/al-star-rb",
+   "cats": [
+    "rb",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 268,
+   "name": "LAMY AL-star Үзгэн Бал Disco",
+   "price": 229000,
+   "img": "/_sh/2/268m.webp",
+   "path": "/shop/268/products/al-star-rb",
+   "cats": [
+    "rb",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 267,
+   "name": "LAMY Safari Үзэг Meteora",
+   "price": 169000,
+   "img": "/_sh/2/267m.webp",
+   "path": "/shop/267/products/safari-fp",
+   "cats": [
+    "fp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 266,
+   "name": "LAMY Safari Үзэг Meteorite",
+   "price": 169000,
+   "img": "/_sh/2/266m.webp",
+   "path": "/shop/266/products/safari-fp",
+   "cats": [
+    "fp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 265,
+   "name": "LAMY AL-star Үзэг Disco",
+   "price": 249000,
+   "img": "/_sh/2/265m.webp",
+   "path": "/shop/265/products/al-star-fp",
+   "cats": [
+    "fp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 264,
+   "name": "LAMY AL-star Үзэг Rollerskate",
+   "price": 249000,
+   "img": "/_sh/2/264m.webp",
+   "path": "/shop/264/products/al-star-fp",
+   "cats": [
+    "fp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 263,
+   "name": "LAMY AL-star Үзэгэн бал & Арьсан гэртэй Сэт Flamingo",
+   "price": 294000,
+   "img": "/_sh/2/263m.webp",
+   "path": "/shop/263/products/al-star-set",
+   "cats": [
+    "set"
+   ],
+   "badge": ""
+  },
+  {
+   "id": 262,
+   "name": "LAMY AL-star Үзэг & Бэхтэй Сэт Pine",
+   "price": 394000,
+   "img": "/_sh/2/262m.webp",
+   "path": "/shop/262/products/al-star-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 261,
+   "name": "LAMY cp1 Тосон бал Aquamarine",
+   "price": 269000,
+   "img": "/_sh/2/261m.webp",
+   "path": "/shop/261/products/cp1-bp",
+   "cats": [
+    "bp",
+    "sale",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 260,
+   "name": "LAMY cp1 Харандаа Aquamarine",
+   "price": 339000,
+   "img": "/_sh/2/260m.webp",
+   "path": "/shop/260/products/cp1-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 259,
+   "name": "LAMY cp1 Үзгэн бал Aquamarine",
+   "price": 369000,
+   "img": "/_sh/2/259m.webp",
+   "path": "/shop/259/products/cp1-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 258,
+   "name": "LAMY Noto Тосон Бал Teal",
+   "price": 79000,
+   "img": "/_sh/2/258m.webp",
+   "path": "/shop/258/products/noto-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 255,
+   "name": "LAMY AL-star Үзгэн бал Pine",
+   "price": 229000,
+   "img": "/_sh/2/255m.webp",
+   "path": "/shop/255/products/al-star-rb",
+   "cats": [
+    "rb",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 254,
+   "name": "LAMY AL-star Үзгэн бал Flamingo",
+   "price": 229000,
+   "img": "/_sh/2/254m.webp",
+   "path": "/shop/254/products/al-star-rb",
+   "cats": [
+    "rb",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 253,
+   "name": "LAMY AL-star Тосон Бал Pine",
+   "price": 159000,
+   "img": "/_sh/2/253m.webp",
+   "path": "/shop/253/products/al-star-bp",
+   "cats": [
+    "bp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 252,
+   "name": "LAMY AL-star Тосон Бал Flamingo",
+   "price": 159000,
+   "img": "/_sh/2/252m.webp",
+   "path": "/shop/252/products/al-star-bp",
+   "cats": [
+    "bp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 251,
+   "name": "LAMY AL-star Үзэг Pine",
+   "price": 249000,
+   "img": "/_sh/2/251m.webp",
+   "path": "/shop/251/products/lamy-al-star",
+   "cats": [
+    "fp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 250,
+   "name": "LAMY AL-star Үзэг Flamingo",
+   "price": 249000,
+   "img": "/_sh/2/250m.webp",
+   "path": "/shop/250/products/lamy-al-star",
+   "cats": [
+    "fp",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 247,
+   "name": "LAMY Studio Тосон Бал Orion Matt",
+   "price": 439000,
+   "img": "/_sh/2/247m.webp",
+   "path": "/shop/247/products/studio-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 246,
+   "name": "LAMY Econ Тосон Бал Lagoon",
+   "price": 199000,
+   "img": "/_sh/2/246m.webp",
+   "path": "/shop/246/products/econ-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 245,
+   "name": "LAMY Logo Lx Тосон Бал Lagoon",
+   "price": 269000,
+   "img": "/_sh/2/245m.webp",
+   "path": "/shop/245/products/logo-lx-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 244,
+   "name": "LAMY Safari Үзэг Multicolor Сэт White",
+   "price": 199000,
+   "img": "/_sh/2/244m.webp",
+   "path": "/shop/244/products/safari-fp-multicolor",
+   "cats": [
+    "fp",
+    "set"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 243,
+   "name": "LAMY Safari Үзэг Multicolor Сэт Black",
+   "price": 199000,
+   "img": "/_sh/2/243m.webp",
+   "path": "/shop/243/products/safari-fp-multicolor",
+   "cats": [
+    "fp",
+    "set"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 242,
+   "name": "LAMY Studio Үзэг Orion Matt",
+   "price": 649000,
+   "img": "/_sh/2/242m.webp",
+   "path": "/shop/242/products/studio-fp",
+   "cats": [
+    "fp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 241,
+   "name": "LAMY Pico Lx Сэт Ruthenium",
+   "price": 559000,
+   "img": "/_sh/2/241m.webp",
+   "path": "/shop/241/products/pico-lx",
+   "cats": [
+    "bp",
+    "set"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 240,
+   "name": "LAMY Safari Harry Potter Үзэг & Сэт Black",
+   "price": 679000,
+   "img": "/_sh/2/240m.webp",
+   "path": "/shop/240/products/safari-fp",
+   "cats": [
+    "fp",
+    "set",
+    "sale",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 239,
+   "name": "LAMY Safari Үзэг Slytherin",
+   "price": 189000,
+   "img": "/_sh/2/239m.webp",
+   "path": "/shop/239/products/safari-harry-potter-fp",
+   "cats": [
+    "fp",
+    "sale",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 238,
+   "name": "LAMY Safari Үзэг Ravenclaw",
+   "price": 189000,
+   "img": "/_sh/2/238m.webp",
+   "path": "/shop/238/products/safari-harry-potter-fp",
+   "cats": [
+    "fp",
+    "sale",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 237,
+   "name": "LAMY Safari Үзэг Hufflepuff",
+   "price": 189000,
+   "img": "/_sh/2/237m.webp",
+   "path": "/shop/237/products/safari-harry-potter-fp",
+   "cats": [
+    "fp",
+    "sale",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 236,
+   "name": "LAMY Safari Үзэг Gryffindor",
+   "price": 189000,
+   "img": "/_sh/2/236m.webp",
+   "path": "/shop/236/products/safari-harry-potter-fp",
+   "cats": [
+    "fp",
+    "sale",
+    "special-edition"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 235,
+   "name": "LAMY Dialog cc Үзэг Blue",
+   "price": 1899000,
+   "img": "/_sh/2/235m.webp",
+   "path": "/shop/235/products/dialog-cc-fp",
+   "cats": [
+    "fp"
+   ],
+   "badge": "Premium"
+  },
+  {
+   "id": 234,
+   "name": "LAMY Logo M+ Тосон Бал Blue",
+   "price": 79000,
+   "img": "/_sh/2/234m.webp",
+   "path": "/shop/234/products/logom-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 233,
+   "name": "LAMY Safari Тосон Бал Green",
+   "price": 79000,
+   "img": "/_sh/2/233m.webp",
+   "path": "/shop/233/products/safari-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 232,
+   "name": "LAMY Safari Тосон Бал Blue",
+   "price": 79000,
+   "img": "/_sh/2/232m.webp",
+   "path": "/shop/232/products/safari-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 231,
+   "name": "LAMY Safari Тосон Бал White",
+   "price": 79000,
+   "img": "/_sh/2/231m.webp",
+   "path": "/shop/231/products/safari-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 230,
+   "name": "LAMY Safari Тосон Бал Pink",
+   "price": 79000,
+   "img": "/_sh/2/230m.webp",
+   "path": "/shop/230/products/safari-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 229,
+   "name": "LAMY Swift Үзгэн Бал Imperialblue",
+   "price": 329000,
+   "img": "/_sh/2/229m.webp",
+   "path": "/shop/229/products/swift-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 228,
+   "name": "LAMY Safari Үзэг Steel black",
+   "price": 169000,
+   "img": "/_sh/2/228m.webp",
+   "path": "/shop/228/products/safari-fp",
+   "cats": [
+    "fp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 227,
+   "name": "LAMY Safari Үзэг Yellow",
+   "price": 159000,
+   "img": "/_sh/2/227m.webp",
+   "path": "/shop/227/products/safari-fp",
+   "cats": [
+    "fp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 226,
+   "name": "LAMY Accent Тосон Бал Brillant-ld",
+   "price": 599000,
+   "img": "/_sh/2/226m.webp",
+   "path": "/shop/226/products/accent-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Premium"
+  },
+  {
+   "id": 225,
+   "name": "LAMY Econ Тосон Бал Brushed",
+   "price": 199000,
+   "img": "/_sh/2/225m.webp",
+   "path": "/shop/225/products/econ-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 224,
+   "name": "LAMY Imporium Тосон Бал Black-gold",
+   "price": 1359000,
+   "img": "/_sh/2/224m.webp",
+   "path": "/shop/224/products/imporium-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Premium"
+  },
+  {
+   "id": 223,
+   "name": "LAMY Xevo Тосон Бал Lightgrey",
+   "price": 59000,
+   "img": "/_sh/2/223m.webp",
+   "path": "/shop/223/products/xevo-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 222,
+   "name": "LAMY Joy Сэт White",
+   "price": 389000,
+   "img": "/_sh/2/222m.webp",
+   "path": "/shop/222/products/lamy-joy-seht",
+   "cats": [
+    "fp",
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 220,
+   "name": "LAMY Safari Үзэг Vista",
+   "price": 159000,
+   "img": "/_sh/2/220m.webp",
+   "path": "/shop/220/products/safari-fp",
+   "cats": [
+    "fp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 219,
+   "name": "LAMY Safari Үзэг Red",
+   "price": 159000,
+   "img": "/_sh/2/219m.webp",
+   "path": "/shop/219/products/safari-fp",
+   "cats": [
+    "fp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 218,
+   "name": "LAMY Safari Үзэг Umbra",
+   "price": 159000,
+   "img": "/_sh/2/218m.webp",
+   "path": "/shop/218/products/safari-fp",
+   "cats": [
+    "fp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 217,
+   "name": "LAMY Safari Үзэг Green",
+   "price": 159000,
+   "img": "/_sh/2/217m.webp",
+   "path": "/shop/217/products/safari-fp",
+   "cats": [
+    "fp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 216,
+   "name": "LAMY Safari Үзэг White",
+   "price": 159000,
+   "img": "/_sh/2/216m.webp",
+   "path": "/shop/216/products/safari-lamy-safari-uzeg-safari-fp-lamy-safari",
+   "cats": [
+    "fp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 215,
+   "name": "LAMY Safari Үзэг Pink",
+   "price": 159000,
+   "img": "/_sh/2/215m.webp",
+   "path": "/shop/215/products/safari-fp",
+   "cats": [
+    "fp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 209,
+   "name": "LAMY Safari Үзгэн Бал Springgreen",
+   "price": 149000,
+   "img": "/_sh/2/209m.webp",
+   "path": "/shop/209/products/safari-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 208,
+   "name": "LAMY Safari Үзгэн Бал Aquasky",
+   "price": 149000,
+   "img": "/_sh/2/208m.webp",
+   "path": "/shop/208/products/safari-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 207,
+   "name": "LAMY Safari Үзгэн Бал Scarlet",
+   "price": 149000,
+   "img": "/_sh/2/207m.webp",
+   "path": "/shop/207/products/safari-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 206,
+   "name": "LAMY Safari Үзгэн Бал Sunset",
+   "price": 149000,
+   "img": "/_sh/2/206m.webp",
+   "path": "/shop/206/products/safari-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 201,
+   "name": "LAMY Studio Үзэг & Бэхтэй Сэт Black",
+   "price": 764000,
+   "img": "/_sh/2/201m.webp",
+   "path": "/shop/201/products/lamy-studio-zehg-behkhtehj-seht-studio-fp",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 200,
+   "name": "LAMY AL-star Үзэг & A5 Дэвтэртэй Сэт Black",
+   "price": 358000,
+   "img": "/_sh/2/200m.webp",
+   "path": "/shop/200/products/al-star-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 197,
+   "name": "LAMY Safari Үзэг & Тосон балтай Сэт Dark dusk",
+   "price": 267900,
+   "img": "/_sh/1/197m.webp",
+   "path": "/shop/197/products/safariset",
+   "cats": [
+    "set"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 196,
+   "name": "LAMY Safari Үзэг & Үзгэн балтай Сэт Dark dusk",
+   "price": 327900,
+   "img": "/_sh/1/196m.webp",
+   "path": "/shop/196/products/lamy-safari-zehg-zgehn-baltaj-seht",
+   "cats": [
+    "set"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 195,
+   "name": "LAMY Резинтэй үзэгний гэр Dark dusk",
+   "price": 35000,
+   "img": "/_sh/1/195m.webp",
+   "path": "/shop/195/products/case",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 194,
+   "name": "LAMY Үзэгний гэр Cream",
+   "price": 25000,
+   "img": "/_sh/1/194m.webp",
+   "path": "/shop/194/products/case",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 193,
+   "name": "LAMY Үзэгний гэр Denim",
+   "price": 25000,
+   "img": "/_sh/1/193m.webp",
+   "path": "/shop/193/products/case",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 192,
+   "name": "LAMY Үзэгний гэр Dark dusk",
+   "price": 25900,
+   "img": "/_sh/1/192m.webp",
+   "path": "/shop/192/products/case",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 191,
+   "name": "LAMY Safari Үзэг & Бэхтэй Сэт Blue",
+   "price": 304000,
+   "img": "/_sh/1/191m.webp",
+   "path": "/shop/191/products/safarifp-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 190,
+   "name": "LAMY AL-star Үзэг & Бэхтэй Сэт Turmaline",
+   "price": 374000,
+   "img": "/_sh/1/190m.webp",
+   "path": "/shop/190/products/al-star-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 189,
+   "name": "LAMY Safari Үзэг & A5 Дэвтэртэй Сэт Red",
+   "price": 288000,
+   "img": "/_sh/1/189m.webp",
+   "path": "/shop/189/products/safarifp-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 188,
+   "name": "LAMY AL-star Үзэг & A5 Дэвтэртэй Сэт Black Purple",
+   "price": 358000,
+   "img": "/_sh/1/188m.webp",
+   "path": "/shop/188/products/al-star-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 187,
+   "name": "LAMY Safari Үзэг & A5 Дэвтэртэй Сэт Umbra",
+   "price": 288000,
+   "img": "/_sh/1/187m.webp",
+   "path": "/shop/187/products/safarifp-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 186,
+   "name": "LAMY Safari Үзэг & A5 Дэвтэртэй Сэт Black",
+   "price": 288000,
+   "img": "/_sh/1/186m.webp",
+   "path": "/shop/186/products/safarifp-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 185,
+   "name": "LAMY AL-star Үзэг & A6 Дэвтэртэй Сэт Graphite",
+   "price": 348000,
+   "img": "/_sh/1/185m.webp",
+   "path": "/shop/185/products/al-star-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 184,
+   "name": "LAMY AL-star Үзэг & A5 Дэвтэртэй Сэт Oceanblue",
+   "price": 358000,
+   "img": "/_sh/1/184m.webp",
+   "path": "/shop/184/products/al-star-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 183,
+   "name": "LAMY Safari Үзэг & A6 Дэвтэртэй Сэт Blue",
+   "price": 278000,
+   "img": "/_sh/1/183m.webp",
+   "path": "/shop/183/products/al-star-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 182,
+   "name": "LAMY Safari Үзэг & A5 Дэвтэртэй Сэт Yellow",
+   "price": 298000,
+   "img": "/_sh/1/182m.webp",
+   "path": "/shop/182/products/safarifp-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 181,
+   "name": "LAMY AL-star Үзэг & A5 Дэвтэртэй Сэт Graphite",
+   "price": 358000,
+   "img": "/_sh/1/181m.webp",
+   "path": "/shop/181/products/al-star-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 176,
+   "name": "LAMY Accent Үзгэн бал Brillant-ld",
+   "price": 859000,
+   "img": "/_sh/1/176m.webp",
+   "path": "/shop/176/products/accent-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Premium"
+  },
+  {
+   "id": 173,
+   "name": "LAMY Lx Тосон бал Ruthenium",
+   "price": 219000,
+   "img": "/_sh/1/173m.webp",
+   "path": "/shop/173/products/lx-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 170,
+   "name": "LAMY Lx Үзгэн бал Ruthenium",
+   "price": 359000,
+   "img": "/_sh/1/170m.webp",
+   "path": "/shop/170/products/lx-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 169,
+   "name": "LAMY Lx Үзгэн бал Rosegold",
+   "price": 359000,
+   "img": "/_sh/1/169m.webp",
+   "path": "/shop/169/products/lx-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 168,
+   "name": "LAMY Lx Үзгэн бал Palladium",
+   "price": 359000,
+   "img": "/_sh/1/168m.webp",
+   "path": "/shop/168/products/lx-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 154,
+   "name": "LAMY abc Харандаа Red",
+   "price": 79000,
+   "img": "/_sh/1/154m.webp",
+   "path": "/shop/154/products/abc-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 153,
+   "name": "LAMY Safari Харандаа Scarlet",
+   "price": 109000,
+   "img": "/_sh/1/153m.webp",
+   "path": "/shop/153/products/safari-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 152,
+   "name": "LAMY Safari Харандаа Sunset",
+   "price": 109000,
+   "img": "/_sh/1/152m.webp",
+   "path": "/shop/152/products/safari-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 151,
+   "name": "LAMY AL-star Харандаа Mint",
+   "price": 159000,
+   "img": "/_sh/1/151m.webp",
+   "path": "/shop/151/products/al-star-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 150,
+   "name": "LAMY AL-star Харандаа Dark dusk",
+   "price": 159000,
+   "img": "/_sh/1/150m.webp",
+   "path": "/shop/150/products/al-star-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 149,
+   "name": "LAMY AL-star Харандаа Aubergine",
+   "price": 159000,
+   "img": "/_sh/1/149m.webp",
+   "path": "/shop/149/products/al-star-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 138,
+   "name": "LAMY AL-star Үзгэн бал Lilac",
+   "price": 229000,
+   "img": "/_sh/1/138m.webp",
+   "path": "/shop/138/products/al-star-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 137,
+   "name": "LAMY AL-star Үзгэн бал Mint",
+   "price": 229000,
+   "img": "/_sh/1/137m.webp",
+   "path": "/shop/137/products/al-star-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 135,
+   "name": "LAMY AL-star Үзгэн бал Dark dusk",
+   "price": 229000,
+   "img": "/_sh/1/135m.webp",
+   "path": "/shop/135/products/al-star-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 134,
+   "name": "LAMY AL-star Үзгэн бал Aubergine",
+   "price": 229000,
+   "img": "/_sh/1/134m.webp",
+   "path": "/shop/134/products/al-star-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 133,
+   "name": "LAMY AL-star Үзгэн Бал Denim",
+   "price": 229000,
+   "img": "/_sh/1/133m.webp",
+   "path": "/shop/133/products/al-star-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 132,
+   "name": "LAMY AL-star Харандаа Turmaline",
+   "price": 149000,
+   "img": "/_sh/1/132m.webp",
+   "path": "/shop/132/products/al-star-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 131,
+   "name": "LAMY AL-star Харандаа Oceanblue",
+   "price": 149000,
+   "img": "/_sh/1/131m.webp",
+   "path": "/shop/131/products/al-star-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 130,
+   "name": "LAMY AL-star Харандаа Graphite",
+   "price": 149000,
+   "img": "/_sh/1/130m.webp",
+   "path": "/shop/130/products/al-star-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 129,
+   "name": "LAMY AL-star Харандаа Black Purple",
+   "price": 149000,
+   "img": "/_sh/1/129m.webp",
+   "path": "/shop/129/products/al-star-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 122,
+   "name": "LAMY AL-star Үзгэн бал Turmaline",
+   "price": 219000,
+   "img": "/_sh/1/122m.webp",
+   "path": "/shop/122/products/al-star-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 121,
+   "name": "LAMY AL-star Үзгэн бал Oceanblue",
+   "price": 219000,
+   "img": "/_sh/1/121m.webp",
+   "path": "/shop/121/products/al-star-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 120,
+   "name": "LAMY AL-star Үзгэн бал Graphite",
+   "price": 219000,
+   "img": "/_sh/1/120m.webp",
+   "path": "/shop/120/products/al-star-rb",
+   "cats": [
+    "rb"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 111,
+   "name": "Зөөлөн Хавтастай дэвтэр 3 ширхэг Brown",
+   "price": 59000,
+   "img": "/_sh/1/111m.webp",
+   "path": "/shop/111/products/notebook",
+   "cats": [
+    "notebooks"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 110,
+   "name": "Хатуу Хавтастай дэвтэр Black",
+   "price": 99000,
+   "img": "/_sh/1/110m.webp",
+   "path": "/shop/110/products/notebook",
+   "cats": [
+    "notebooks"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 109,
+   "name": "Хатуу Хавтастай дэвтэр Black",
+   "price": 99000,
+   "img": "/_sh/1/109m.webp",
+   "path": "/shop/109/products/notebook",
+   "cats": [
+    "notebooks"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 108,
+   "name": "LAMY logo 3-өнгөтэй Олон Үйлдэлт Black",
+   "price": 279000,
+   "img": "/_sh/1/108m.webp",
+   "path": "/shop/108/products/st-tri-pen-mp",
+   "cats": [
+    "multipen"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 107,
+   "name": "LAMY st tri pen Олон Үйлдэлт Black",
+   "price": 379000,
+   "img": "/_sh/1/107m.webp",
+   "path": "/shop/107/products/st-tri-pen-mp",
+   "cats": [
+    "multipen"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 106,
+   "name": "LAMY Logo twin pen Brushed",
+   "price": 229000,
+   "img": "/_sh/1/106m.webp",
+   "path": "/shop/106/products/logo-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 105,
+   "name": "LAMY Safari Харандаа Dark dusk",
+   "price": 109000,
+   "img": "/_sh/1/105m.webp",
+   "path": "/shop/105/products/safari-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 104,
+   "name": "LAMY Safari Харандаа Umbra",
+   "price": 109000,
+   "img": "/_sh/1/104m.webp",
+   "path": "/shop/104/products/safari-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 103,
+   "name": "LAMY AL-star Харандаа Denim",
+   "price": 159000,
+   "img": "/_sh/1/103m.webp",
+   "path": "/shop/103/products/al-star-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Special Edition"
+  },
+  {
+   "id": 102,
+   "name": "LAMY AL-star Харандаа Black",
+   "price": 149000,
+   "img": "/_sh/1/102m.webp",
+   "path": "/shop/102/products/al-star-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 101,
+   "name": "LAMY abc Харандаа Blue",
+   "price": 79000,
+   "img": "/_sh/1/101m.webp",
+   "path": "/shop/101/products/abc-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 100,
+   "name": "LAMY 2000 Харандаа Black",
+   "price": 469000,
+   "img": "/_sh/1/100m.webp",
+   "path": "/shop/100/products/2000-mp",
+   "cats": [
+    "mp"
+   ],
+   "badge": "Premium"
+  },
+  {
+   "id": 81,
+   "name": "LAMY cp1 Тосон бал Black",
+   "price": 269000,
+   "img": "/_sh/00/81m.webp",
+   "path": "/shop/81/products/cp1-bp",
+   "cats": [
+    "sale"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 70,
+   "name": "LAMY A111 Pico Арьсан гэр Black",
+   "price": 69000,
+   "img": "/_sh/00/70m.webp",
+   "path": "/shop/70/products/lamy-a111",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 69,
+   "name": "LAMY A402 Арьсан гэр Black",
+   "price": 339000,
+   "img": "/_sh/00/69m.webp",
+   "path": "/shop/69/products/lamy-a402",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 68,
+   "name": "LAMY A401 Арьсан гэр Black",
+   "price": 299000,
+   "img": "/_sh/00/68m.webp",
+   "path": "/shop/68/products/lamy-a401",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 67,
+   "name": "LAMY A316 Арьсан гэр Red",
+   "price": 299000,
+   "img": "/_sh/00/67m.webp",
+   "path": "/shop/67/products/lamy-a316",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 66,
+   "name": "LAMY A315 Арьсан гэр Red",
+   "price": 249000,
+   "img": "/_sh/00/66m.webp",
+   "path": "/shop/66/products/lamy-a315",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 65,
+   "name": "LAMY A314 Арьсан гэр Red",
+   "price": 229000,
+   "img": "/_sh/00/65m.webp",
+   "path": "/shop/65/products/a314-case",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 64,
+   "name": "LAMY A303 Арьсан гэр Black",
+   "price": 299000,
+   "img": "/_sh/00/64m.webp",
+   "path": "/shop/64/products/lamy-a303",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 63,
+   "name": "LAMY A302 Арьсан гэр Black",
+   "price": 249000,
+   "img": "/_sh/00/63m.webp",
+   "path": "/shop/63/products/lamy-a302",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 62,
+   "name": "LAMY A301 Арьсан гэр Black",
+   "price": 229000,
+   "img": "/_sh/00/62m.webp",
+   "path": "/shop/62/products/lamy-a301",
+   "cats": [
+    "case"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 51,
+   "name": "LAMY T11 Бэх Blue",
+   "price": 19900,
+   "img": "/_sh/00/51m.webp",
+   "path": "/shop/51/products/t11-ink",
+   "cats": [
+    "ink"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 50,
+   "name": "LAMY T53 crystal Бэх Agate",
+   "price": 60000,
+   "img": "/_sh/00/50m.webp",
+   "path": "/shop/50/products/t53-ink",
+   "cats": [
+    "ink"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 49,
+   "name": "LAMY T52 Бэх Black",
+   "price": 50000,
+   "img": "/_sh/00/49m.webp",
+   "path": "/shop/49/products/t52-ink",
+   "cats": [
+    "ink"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 48,
+   "name": "LAMY T51 Бэх Black",
+   "price": 40000,
+   "img": "/_sh/00/48m.webp",
+   "path": "/shop/48/products/t51-ink",
+   "cats": [
+    "ink"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 47,
+   "name": "LAMY Scala Тосон Бал Black",
+   "price": 559000,
+   "img": "/_sh/00/47m.webp",
+   "path": "/shop/47/products/scala-bp",
+   "cats": [
+    "bp"
+   ],
+   "badge": "Premium"
+  },
+  {
+   "id": 34,
+   "name": "Pico Mori Сэт Limited edition White",
+   "price": 400000,
+   "img": "/_sh/00/34m.webp",
+   "path": "/shop/34/products/pico-mori-set",
+   "cats": [
+    "bp",
+    "set"
+   ],
+   "badge": "Limited edition"
+  },
+  {
+   "id": 32,
+   "name": "LAMY Lx Сэт Rosegold",
+   "price": 469000,
+   "img": "/_sh/00/32m.webp",
+   "path": "/shop/32/products/lx-fp-set",
+   "cats": [
+    "set"
+   ],
+   "badge": "Modern"
+  },
+  {
+   "id": 31,
+   "name": "LAMY Z27 Бэх соруулагч Black",
+   "price": 25000,
+   "img": "/_sh/00/31m.webp",
+   "path": "/shop/31/products/z27",
+   "cats": [
+    "ink"
+   ],
+   "badge": "Standart"
+  },
+  {
+   "id": 30,
+   "name": "LAMY Z28 Бэх соруулагч Red",
+   "price": 25000,
+   "img": "/_sh/00/30m.webp",
+   "path": "/shop/30/products/z28",
+   "cats": [
+    "ink"
+   ],
+   "badge": "Standart"
+  }
+ ]
+}

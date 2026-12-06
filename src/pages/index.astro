@@ -1,21 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ContextAlert from '../components/ContextAlert.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+import Card from '../components/Card.astro';
+import { products, cats, slides, img } from '../data/site';
+const special = products.filter((p) => p.cats.includes('special-edition')).slice(0, 12);
+const latest = products.slice(0, 8);
+const sale = products.filter((p) => p.cats.includes('sale')).slice(0, 8);
+const quick = ['fp', 'rb', 'bp', 'mp', 'set', 'ink'].map((s) => cats.find((c) => c.slug === s)!);
 ---
+<Layout active="home">
+    <div class="slider" id="sl">
+        <div class="slides">
+            {slides.map((s) => (
+                <div class="slide">
+                    <img src={img(s.img)} alt={s.title} />
+                    <div class="cap"><h2>{s.title}</h2><a href={`/product/${s.id}`}>Дэлгэрэнгүй</a></div>
+                </div>
+            ))}
+        </div>
+    </div>
+    <div class="dots" id="dots">{slides.map(() => <i></i>)}</div>
 
-<Layout title="Welcome to Astro.">
-    <ContextAlert class="mb-4" />
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="text-lg mb-10" />
-    <p class="mb-8">
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg btn-primary sm:btn-wide">Read the Docs</a>
-    </p>
+    <div class="wrap">
+        <section class="sec"><div class="cgrid">{quick.map((c) => <a href={`/shop/${c.slug}`}>{c.name}</a>)}</div></section>
+
+        <section class="sec">
+            <div class="sh"><h2>Special Edition</h2><a href="/shop/special-edition">Бүгдийг үзэх →</a></div>
+            <div class="hs">{special.map((p) => <Card p={p} />)}</div>
+        </section>
+
+        <section class="sec">
+            <div class="sh"><h2>Шинэ бүтээгдэхүүн</h2><a href="/shop/fp">Каталог →</a></div>
+            <div class="grid">{latest.map((p) => <Card p={p} />)}</div>
+        </section>
+
+        {sale.length > 0 && (
+            <section class="sec">
+                <div class="sh"><h2>Хямдрал</h2><a href="/shop/sale">Бүгдийг үзэх →</a></div>
+                <div class="hs">{sale.map((p) => <Card p={p} />)}</div>
+            </section>
+        )}
+    </div>
+
+    <script is:inline>
+        const sl = document.querySelector('.slides'), ds = [...document.querySelectorAll('#dots i')];
+        let i = 0, n = ds.length, x0 = null;
+        const go = (k) => { i = (k + n) % n; sl.style.transform = `translateX(-${i * 100}%)`; ds.forEach((d, j) => d.classList.toggle('on', j === i)); };
+        ds.forEach((d, j) => d.onclick = () => go(j));
+        let t = setInterval(() => go(i + 1), 5000);
+        const s = document.getElementById('sl');
+        s.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; clearInterval(t); }, { passive: true });
+        s.addEventListener('touchend', (e) => { if (x0 !== null) { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(i + (d < 0 ? 1 : -1)); } x0 = null; t = setInterval(() => go(i + 1), 5000); });
+        go(0);
+    </script>
 </Layout>

@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+import { products, cats, img, money } from '../../data/site';
+export function getStaticPaths() { return products.map((p) => ({ params: { id: String(p.id) }, props: { p } })); }
+const { p } = Astro.props;
+const cat = cats.find((c) => c.slug === p.cats[0])!;
+const rel = products.filter((x) => x.id !== p.id && x.cats.includes(p.cats[0])).slice(0, 4);
+---
+<Layout title={p.name} active="shop">
+    <div class="wrap">
+        <div class="pd">
+            <div class="big">{p.badge && <span class="bdg">{p.badge}</span>}<img src={img(p.img, true)} onerror={`this.onerror=null;this.src='${img(p.img)}'`} alt={p.name} /></div>
+            <div>
+                <a href={`/shop/${cat.slug}`} style="color:var(--mut)">← {cat.name}</a>
+                <h1 style="margin-top:8px">{p.name}</h1>
+                <div class="p">{money(p.price)}{p.old && <s style="color:var(--mut);font-size:16px;font-weight:400;margin-left:8px">{money(p.old)}</s>}</div>
+                <div style="display:grid;gap:10px;margin:18px 0">
+                    <button class="btn" data-add={p.id}>Сагсанд нэмэх</button>
+                    <a class="btn o" href="/cart">Сагс руу очих</a>
+                </div>
+                <p style="color:var(--mut)">Албан ёсны LAMY бүтээгдэхүүн. Германд үйлдвэрлэв. Дэлгэрэнгүй мэдээллийг <a href={`https://lamymongolia.mn${p.path}`} target="_blank" rel="noopener" style="text-decoration:underline">lamymongolia.mn</a> сайтаас үзнэ үү.</p>
+            </div>
+        </div>
+        {rel.length > 0 && <section class="sec"><h2>Төстэй бүтээгдэхүүн</h2><div class="grid">{rel.map((x) => <Card p={x} />)}</div></section>}
+    </div>
+</Layout>
