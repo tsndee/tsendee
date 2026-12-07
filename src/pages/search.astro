@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Хайх" active="shop">
+    <div class="wrap">
+        <h1>Хайх</h1>
+        <div class="fm"><input id="q" type="search" placeholder="Бүтээгдэхүүний нэр..." autofocus /></div>
+        <div class="grid" id="r"></div>
+    </div>
+    <script is:inline>
+        const q = document.getElementById('q'), r = document.getElementById('r');
+        const fmt = (n) => n.toLocaleString('en-US') + '₮';
+        const draw = () => {
+            const v = q.value.trim().toLowerCase();
+            const l = v ? LAMY.lite.filter((p) => p.name.toLowerCase().includes(v)) : LAMY.lite.slice(0, 8);
+            r.innerHTML = l.length ? l.map((p) => `<div class="card"><a href="/product/${p.id}"><div class="ph"><img src="https://lamymongolia.mn${p.img}" loading="lazy" alt=""></div><div class="nm"></div></a><div style="display:flex;justify-content:space-between;align-items:center"><div class="pr">${fmt(p.price)}</div><button class="mini" data-add="${p.id}">+</button></div></div>`).join('') : '<p class="empty" style="grid-column:1/-1">Олдсонгүй</p>';
+            [...r.querySelectorAll('.nm')].forEach((e, i) => e.textContent = l[i].name);
+        };
+        q.addEventListener('input', draw); draw();
+    </script>
+</Layout>

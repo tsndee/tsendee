@@ -1,38 +1,76 @@
 ---
-import '../../src/styles/globals.css';
+import '../styles/app.css';
 import '@fontsource/inter/400.css';
-import '@fontsource/inter/800.css';
-import interFont400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
-import interFont800 from '@fontsource/inter/files/inter-latin-800-normal.woff2?url';
-
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-
-interface Props {
-    title: string;
-}
-
-const { title } = Astro.props;
+import { cats, menu, products } from '../data/site';
+const { title = 'LAMY Mongolia', active = '' } = Astro.props as { title?: string; active?: string };
+const nameOf = (s: string) => cats.find((c) => c.slug === s)!.name;
+const api = import.meta.env.PUBLIC_API_BASE ?? '';
+const lite = products.map((p) => ({ id: p.id, name: p.name, price: p.price, img: p.img }));
 ---
-
 <!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <title>{title}</title>
-        <meta name="viewport" content="width=device-width" />
-        <meta name="generator" content={Astro.generator} />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="preload" as="font" type="font/woff2" href={interFont400} crossorigin />
-        <link rel="preload" as="font" type="font/woff2" href={interFont800} crossorigin />
-    </head>
-    <body class="antialiased text-white bg-[#355C7D]">
-        <div class="flex flex-col min-h-screen px-6 bg-grid-pattern sm:px-12">
-            <div class="flex flex-col w-full max-w-5xl mx-auto grow">
-                <Header />
-                <main class="grow"><slot /></main>
-                <Footer />
-            </div>
-        </div>
-    </body>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8" />
+    <title>{title === 'LAMY Mongolia' ? title : `${title} · LAMY Mongolia`}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+</head>
+<body>
+<script is:inline define:vars={{ lite, api }}>
+    const KEY = 'lamy-cart';
+    const get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+    const save = (c) => { localStorage.setItem(KEY, JSON.stringify(c)); badge(); window.dispatchEvent(new Event('cart')); };
+    const badge = () => { const n = Object.values(get()).reduce((a, b) => a + b, 0); document.querySelectorAll('[data-cnt]').forEach((e) => { e.textContent = n; e.dataset.n = n; }); };
+    window.LAMY = { lite, api, get, save, toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1500); } };
+    window.LAMY.add = (id, q = 1) => { const c = get(); c[id] = (c[id] || 0) + q; save(c); window.LAMY.toast('Сагсанд нэмэгдлээ'); };
+    document.addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) { e.preventDefault(); window.LAMY.add(b.dataset.add); } });
+    document.addEventListener('DOMContentLoaded', () => { badge();
+    if (matchMedia('(min-width:768px)').matches) document.getElementById('dskcart').style.display = 'grid'; });
+    // Native апп (Capacitor) дотор push мэдэгдэл бүртгэх
+    const cap = window.Capacitor;
+    if (cap?.isNativePlatform?.() && cap.Plugins?.PushNotifications) {
+        const PN = cap.Plugins.PushNotifications;
+        PN.addListener('registration', (t) => fetch(api + '/api/push-register', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: t.value, platform: cap.getPlatform() }) }).catch(() => {}));
+        PN.requestPermissions().then((r) => r.receive === 'granted' && PN.register()).catch(() => {});
+    } else if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+</script>
+<header class="hdr">
+    <div class="wrap">
+        <a class="logo" href="/"><img src="/logo.png" alt="LAMY" /></a>
+        <ul class="dsk" style="padding:0;margin:0">
+            {menu.map((m) => (
+                <li>
+                    <a href={`/shop/${m.items[0]}`} class={m.sale ? 'sale' : ''}>{m.title}</a>
+                    {m.items.length > 1 && <div class="pop">{m.items.map((s) => <a href={`/shop/${s}`}>{nameOf(s)}</a>)}</div>}
+                </li>
+            ))}
+        </ul>
+        <span class="sp"></span>
+        <a class="ibtn" href="/search" aria-label="Хайх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+        <a class="ibtn" href="/cart" aria-label="Сагс" style="display:none" id="dskcart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><span class="cnt" data-cnt>0</span></a>
+    </div>
+</header>
+
+<main><slot /></main>
+
+<footer class="ft"><div class="wrap">
+    <b style="color:#000">LAMY Mongolia</b><br/>Германд үйлдвэрлэв · Хайдельберг<br/>
+    Холбоо барих: <a href="tel:77441400">7744 1400</a> · <a href="mailto:info@businessgift.mn">info@businessgift.mn</a><br/>
+    <a href="https://lamymongolia.mn" target="_blank" rel="noopener">lamymongolia.mn</a> · <a href="/privacy">Нууцлалын бодлого</a>
+</div></footer>
+
+<nav class="bnav">
+    <a href="/" class={active === 'home' ? 'on' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>Нүүр</a>
+    <a href="/shop/fp" class={active === 'shop' ? 'on' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L17 4l3 3L8 19z"/></svg>Каталог</a>
+    <a href="/cart" class={active === 'cart' ? 'on' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>Сагс<span class="cnt" data-cnt>0</span></a>
+    <a href="/stores" class={active === 'stores' ? 'on' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Дэлгүүр</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+
+</body>
 </html>

@@ -1,51 +1,48 @@
-# Astro on Netlify Platform Starter
+# LAMY Mongolia — дэлгүүрийн апп
 
-[Live Demo](https://astro-platform-starter.netlify.app/)
-
-A modern starter based on Astro.js, Tailwind, daisyUI, and [Netlify Core Primitives](https://docs.netlify.com/core/overview/#develop) (Edge Functions, Image CDN, Blob Store).
-
-## Astro Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## Deploying to Netlify
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/astro-platform-starter)
-
-## Developing Locally
-
-| Prerequisites             |
-| :------------------------ |
-| [Node.js](https://nodejs.org/) v18.14+. |
-| (optional) [nvm](https://github.com/nvm-sh/nvm) for Node version management. |
-
-1. Clone this repository, then run `npm install` in its root directory.
-
-2. For the starter to have full functionality locally (e.g. edge functions, blob store), please ensure you have an up-to-date version of Netlify CLI. Run:
+lamymongolia.mn сайтын загвар (цагаан дэвсгэр, Inter фонт, хар товч, слайдер, Special Edition мөр, mega-menu)-аар хийсэн mobile-first PWA.
+Astro дээр суурилсан статик апп: 133 бүтээгдэхүүн, 11 ангилал, хайлт, сагс (localStorage), дэлгүүрүүдийн жагсаалт. Утсанд "Нүүр хуудсанд нэмэх" замаар апп шиг суулгана.
 
 ```
-npm install netlify-cli@latest -g
+npm install
+npm run dev      # localhost:4321
+npm run build    # ./dist
 ```
 
-3. Link your local repository to the deployed Netlify site. This will ensure you're using the same runtime version for both local development and your deployed site.
+- Бүтээгдэхүүний өгөгдөл: `src/data/products.json` (сайтаас татсан), зургууд нь lamymongolia.mn-ээс ачаалагдана.
+- Сагсны "Захиалга илгээх" нь захиалгын текстийг info@businessgift.mn руу имэйлээр бэлдэнэ (backend байхгүй, төлбөрийн холболтгүй).
+
+## Android / iOS (App Store, Play Store)
+
+Capacitor ашиглан вэб аппыг native төсөл болгосон (`android/`, `ios/`, app id: `mn.lamymongolia.app`).
 
 ```
-netlify link
+npm run cap:android   # build + Android Studio нээнэ → Build > Generate Signed Bundle (.aab) → Play Console
+npm run cap:ios       # build + Xcode нээнэ (зөвхөн Mac) → Product > Archive → App Store Connect
+npm run cap:assets    # assets/ доторх лого, splash-аас дүрсүүдийг дахин үүсгэнэ
 ```
 
-4. Then, run the Astro.js development server via Netlify CLI:
+Шаардлага: Play Store — Google Play Developer данс ($25 нэг удаа); App Store — Apple Developer Program ($99/жил) ба Mac.
+Вэб кодыг өөрчилсний дараа `npm run cap:sync` ажиллуулна.
 
-```
-netlify dev
-```
+## Захиалга, төлбөр (Netlify Functions)
 
-If your browser doesn't navigate to the site automatically, visit [localhost:8888](http://localhost:8888).
+| Endpoint | Үүрэг |
+| :-- | :-- |
+| `POST /api/order` | Захиалга үүсгэнэ. Үнийг сервер талд `products.json`-оос тооцно, 20-оос олон ширхэг, буруу дугаарыг татгалзана |
+| `POST /api/qpay`, `GET /api/qpay-callback?id=` | QPay нэхэмжлэл + QR; callback ирэхэд `payment/check`-ээр өөрөө баталгаажуулна |
+| `POST /api/storepay`, `GET /api/storepay?id=` | Storepay нэхэмжлэл илгээх / төлөв шалгах (100,000₮-с дээш) |
+| `GET /api/order-status?id=` | Захиалгын төлөв |
+| `GET /api/admin/orders` | Захиалгын жагсаалт, `Authorization: Bearer $ADMIN_TOKEN` |
+| `POST /api/push-register` | Native апп push token бүртгэнэ |
+
+Захиалгууд Netlify Blobs-д хадгалагдана. Нууц утгуудыг `.env.example`-д жагсаасан хувьсагчаар Netlify-д тохируулна (кодонд бүү бичээрэй).
+Local: `npx netlify dev`.
+
+## Бүтээгдэхүүн шинэчлэх
+
+`npm run sync` — lamymongolia.mn-ээс бүтээгдэхүүн, үнийг дахин татаж `src/data/products.json` шинэчилнэ. Дараа нь deploy хийнэ.
+
+## Native апп + push
+
+Native build хийхдээ `PUBLIC_API_BASE=https://<таны-сайт>` тохируулаад `npm run cap:sync` ажиллуулна. Push мэдэгдэл хүлээн авахад Firebase (`google-services.json` → `android/app/`) болон Apple APNs түлхүүр шаардлагатай; апп токеноо `/api/push-register`-д бүртгэнэ, илгээх тал (FCM/APNs) тусдаа тохируулагдана.

@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+import { products, cats } from '../../data/site';
+export function getStaticPaths() { return cats.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props;
+const list = products.filter((p) => p.cats.includes(c.slug));
+---
+<Layout title={c.name} active="shop">
+    <div class="wrap">
+        <h1>{c.name}</h1>
+        <div class="tabs">{cats.map((x) => <a class={`tab ${x.slug === c.slug ? 'on' : ''}`} href={`/shop/${x.slug}`}>{x.name}</a>)}</div>
+        <div class="bar"><span>{list.length} бүтээгдэхүүн</span>
+            <select id="sort"><option value="">Эрэмбэлэх</option><option value="asc">Үнэ ↑</option><option value="desc">Үнэ ↓</option></select></div>
+        <div class="grid" id="g">{list.map((p) => <div data-p={p.price}><Card p={p} /></div>)}</div>
+    </div>
+    <script is:inline>
+        const g = document.getElementById('g'), o = [...g.children];
+        document.getElementById('sort').onchange = (e) => { const v = e.target.value; const a = v ? [...o].sort((x, y) => (x.dataset.p - y.dataset.p) * (v === 'asc' ? 1 : -1)) : o; a.forEach((el) => g.appendChild(el)); };
+    </script>
+</Layout>

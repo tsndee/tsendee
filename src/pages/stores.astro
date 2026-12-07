@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { stores } from '../data/site';
+---
+<Layout title="Манай дэлгүүрүүд" active="stores">
+    <div class="wrap">
+        <h1>Манай Лами дэлгүүрүүд</h1>
+        <p style="color:var(--mut)">Ламигийн Монгол дахь албан ёсны дэлгүүрүүд. Өдөр бүр 10:00 – 21:00.</p>
+        {stores.map((s) => (
+            <div class="st"><b>{s.name}</b><p>{s.where}</p>
+                <p>Утас: {s.phone.map((t, i) => <>{i > 0 && ', '}<a class="tel" href={`tel:${t}`}>{t}</a></>)}</p></div>
+        ))}
+        <div class="st"><b>Холбоо барих</b><p>И-мэйл: <a class="tel" href="mailto:info@businessgift.mn">info@businessgift.mn</a></p><p>Утас: <a class="tel" href="tel:77441400">7744 1400</a></p></div>
+    </div>
+</Layout>
